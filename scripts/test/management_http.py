@@ -392,17 +392,17 @@ assert 'No backups match these filters.' in backup_health_html and 'Operational 
 assert 'Backups, NPC memories, narrative entries, voice files and game saves are retained.' in backup_health_html
 retention_form=next(f for f in backup_health.forms if f['action'].endswith('/forms/retention'))
 assert retention_form['fields']['days']=='30' and 'data-retention-confirm' in backup_health_html and 'id="operational-retention-confirm"' in backup_health_html
-class LogRedirectOnly(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self,req,fp,code,msg,headers,newurl): return None
-log_redirect_opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar),LogRedirectOnly())
-for suffix,target in [('', '?tab=lorkhan'),('?embed=1','?tab=lorkhan&embed=1')]:
-    try:
-        log_redirect_opener.open(base+'/LorkhanServer/ui/server_logs.php'+suffix)
-        raise AssertionError('Legacy log viewer did not redirect')
-    except urllib.error.HTTPError as response:
-        assert response.code==302 and response.headers['Location']=='/Dwemer-Dashboard/distro_debugger.php'+target
+for suffix in ['','?embed=1']:
+    r=request('/LorkhanServer/ui/server_logs.php'+suffix); log_html=r.read().decode()
+    assert r.status==200 and '<h1>Server Logs</h1>' in log_html and 'data-server-logs' in log_html and 'server_logs.php?log_panel=lorkhan' in log_html
+    assert 'Download visible logs (.txt)' in log_html and 'Timezone: UTC' in log_html and '127.0.0.1:7135/download-diagnostics' in log_html
+    assert ('embedded-page' in log_html)==(suffix!='') and 'Dwemer-Dashboard/distro_debugger' not in log_html
+log_panel=request('/LorkhanServer/ui/server_logs.php?log_panel=lorkhan').read().decode()
+assert log_panel.count('class="log-section"')==7 and all(name in log_panel for name in ['lorkhanserver-error.log','lorkhan.log','output_from_llm.log','context_sent_to_llm.log','context_sent_to_llm_fast.log','output_to_plugin.log','stt.log'])
+assert request('/LorkhanServer/ui/server_logs.php?log_panel=chim').status==400
 _,log_hub_html=parse(request('/LorkhanServer/ui/control_panel.php?tab=server-logs-page'))
-assert '/Dwemer-Dashboard/distro_debugger.php?embed=1&amp;tab=lorkhan' in log_hub_html
+assert all('/LorkhanServer/ui/'+page+'?embed=1' in log_hub_html for page in ['server_logs.php','playthrough_manager.php','database_manager.php'])
+assert 'Dwemer-Dashboard/distro_debugger' not in log_hub_html and 'Dwemer-Dashboard/data_manager' not in log_hub_html
 
 database,text=parse(request('/LorkhanServer/ui/database_manager.php')); assert database.current==1 and '<h1>Database Manager</h1>' in text and 'schema migrations' in text and 'Installation Configuration Backups' in text
 assert 'server-file-list' not in text and 'No configuration backups are available.' in text

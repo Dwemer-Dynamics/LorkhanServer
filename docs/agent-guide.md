@@ -63,7 +63,7 @@ Do not treat display names as stable TES3 actor keys or collapse playthrough dat
 
 The documentation is readable from disk. It is deliberately not a new public HTTP route.
 
-The Dashboard debugger uses CHIM's log cards and parsers: `lorkhan.log`,
+Control Panel Server Logs uses CHIM's log cards and parsers: `lorkhan.log`,
 `context_sent_to_llm.log`, `context_sent_to_llm_fast.log`, `output_from_llm.log`,
 `output_to_plugin.log` and `stt.log`, plus Apache errors. Fast means internal generation
 (CHIM's fast-request path), not the selected conversation model slot; its output is
