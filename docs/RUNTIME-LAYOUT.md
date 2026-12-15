@@ -8,8 +8,9 @@ biography generation reviews, tests, and development tools remain in source.
 
 Runtime feature directories remain `connector`, `tts`, `stt`, `prompts`, `processor`,
 `service`, `lib`, and `ui`. Workers and the authenticated debug command API remain available;
-the Jobs, Provider Attempts, and Game Debug web pages have been removed. Server Logs redirects
-to Dwemer Dashboard. Voice review is optional tooling; see VOICE-DESIGN-REVIEW.md.
+the Jobs, Provider Attempts, and Game Debug web pages have been removed. The Control Panel serves
+Server Logs, Playthrough Manager and Database Manager locally. Voice review is optional tooling;
+see VOICE-DESIGN-REVIEW.md.
 
 ## Persistent state
 

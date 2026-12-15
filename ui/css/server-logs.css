@@ -1,0 +1,136 @@
+/* Server Logs viewer derived from Dwemer-Dashboard ed079e1 css/distro-debugger.css, scoped to this page. */
+body.hub-page main.server-logs-page { width:100%; max-width:none; margin:0; padding:20px; font-family:"Futura CondensedLight",Arial,sans-serif; line-height:normal; color:#d4d4d4; }
+.server-logs-page :is(h1,h2) { line-height:normal; font-weight:400; }
+.server-logs-page .title-container { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.server-logs-page .title-container h1 { margin:0; color:#fff; font-size:1.85rem; font-family:Arial,sans-serif; }
+.server-logs-page .title-helper { margin:6px 0 14px; color:#b5bfce; font-size:.92rem; }
+.server-logs-page .toolbar-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.server-logs-page .refresh-button { display:inline-flex; align-items:center; gap:6px; color:#fff; border:1px solid #3a3a3a; border-radius:6px; cursor:pointer; text-decoration:none; transition:all .2s ease-in-out; }
+.server-logs-page .refresh-button svg { width:16px; height:16px; flex:0 0 auto; }
+.server-logs-page .refresh-button:hover { border-color:rgba(188,157,90,.5); color:#bc9d5a; }
+.server-logs-page .diagnostics-button[aria-busy="true"] { cursor:wait; pointer-events:none; }
+.server-logs-page .diagnostics-button[aria-busy="true"] > svg { display:none; }
+.server-logs-page .diagnostics-button[aria-busy="true"]::before { width:12px; height:12px; box-sizing:border-box; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; content:''; animation:server-logs-spin .8s linear infinite; }
+@keyframes server-logs-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .server-logs-page .diagnostics-button[aria-busy="true"]::before { animation:none; } }
+.server-logs-page .toolbar-menu { position:relative; display:inline-flex; }
+.server-logs-page .toolbar-menu-caret { width:12px; height:12px; transition:transform .2s ease-in-out; }
+.server-logs-page .toolbar-menu.open .toolbar-menu-caret { transform:rotate(180deg); }
+.server-logs-page .toolbar-menu.open .toolbar-menu-toggle { border-color:rgba(188,157,90,.5); color:#bc9d5a; }
+.server-logs-page .toolbar-menu-panel { position:absolute; top:calc(100% + 6px); left:0; z-index:55; min-width:232px; padding:6px; background:linear-gradient(135deg,rgba(42,42,42,.98),rgba(28,28,28,.99)); border:1px solid #3a3a3a; border-radius:8px; box-shadow:0 12px 26px rgba(0,0,0,.45); }
+.server-logs-page .toolbar-menu-item { display:flex; align-items:center; gap:8px; width:100%; padding:9px 10px; background:transparent; border:0; border-radius:6px; color:#d4d4d4; font-size:.86rem; text-align:left; cursor:pointer; transition:all .2s ease-in-out; }
+.server-logs-page .toolbar-menu-item svg { width:15px; height:15px; flex:0 0 auto; }
+.server-logs-page .toolbar-menu-item:hover,
+.server-logs-page .toolbar-menu-item:focus-visible { background:rgba(188,157,90,.12); color:#bc9d5a; }
+.server-logs-page .file-log-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.server-logs-page .log-section { background:#262626; border-radius:8px; border:1px solid #3d3d3d; padding:12px 12px 5px; min-width:0; height:620px; display:flex; flex-direction:column; }
+.server-logs-page .log-section > :not(.log-container) { flex-shrink:0; }
+.server-logs-page .section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:10px; }
+.server-logs-page .section-header h2 { margin:0; font-size:1.04rem; color:#fff; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.server-logs-page .expand-button { width:30px; height:30px; border:1px solid #555; color:#d4d4d4; border-radius:4px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:all .2s ease-in-out; }
+.server-logs-page .expand-button:hover { background:#3a3a3a!important; border-color:#7a7a7a; }
+.server-logs-page .expand-button svg { width:16px; height:16px; }
+.server-logs-page .source-meta { margin-bottom:8px; color:#9fa8b3; font-size:.78rem; line-height:1.3; }
+.server-logs-page .source-meta code { color:#d8dce3; background:rgba(0,0,0,.25); border-radius:4px; padding:1px 4px; }
+.server-logs-page .search-container { margin:10px 0; display:flex; gap:10px; align-items:center; width:100%; }
+.server-logs-page :is(.search-input,.modal-search-input) { width:100%; border:1px solid #555; border-radius:4px; color:#ddd; font-size:.84rem; }
+.server-logs-page :is(.search-input,.modal-search-input):focus { outline:none; border-color:#bc9d5a; box-shadow:0 0 0 2px rgba(188,157,90,.2); }
+.server-logs-page .llm-section-controls { display:flex; justify-content:flex-end; gap:7px; flex-wrap:wrap; margin:0 0 10px; }
+.server-logs-page .log-filter-container { margin-bottom:10px; border:1px solid #3d3d3d; border-radius:6px; background:#1f1f1f; padding:8px; }
+.server-logs-page .filter-header { color:#c5c9cf; font-size:.8rem; margin-bottom:7px; }
+.server-logs-page .filter-controls { display:flex; gap:7px; margin-bottom:8px; }
+.server-logs-page .filter-btn { border:1px solid #4c4c4c; color:#ddd; cursor:pointer; }
+.server-logs-page .filter-btn:hover { border-color:#6a6a6a; color:#fff; }
+.server-logs-page .filter-checkbox { display:inline-flex; align-items:center; margin-right:8px; margin-bottom:6px; font-size:.76rem; color:#d4d4d4; }
+.server-logs-page .filter-badge { display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:2px 8px; border:1px solid transparent; font-size:.72rem; }
+.server-logs-page .level-count { font-weight:700; }
+.server-logs-page .error-badge { background:rgba(196,55,55,.18); border-color:rgba(196,55,55,.42); color:#ff8f8f; }
+.server-logs-page .warn-badge { background:rgba(201,130,35,.18); border-color:rgba(201,130,35,.42); color:#ffcc7c; }
+.server-logs-page .info-badge { background:rgba(42,127,199,.18); border-color:rgba(42,127,199,.42); color:#95d4ff; }
+.server-logs-page .debug-badge { background:rgba(78,174,94,.18); border-color:rgba(78,174,94,.42); color:#9de5a8; }
+.server-logs-page .trace-badge { background:rgba(122,120,220,.18); border-color:rgba(122,120,220,.42); color:#bcbaff; }
+.server-logs-page .log-container { flex:1 1 auto; min-height:0; overflow-y:auto; background:#171717; border:1px solid #444; border-radius:6px; }
+.server-logs-page .log-entry { border-bottom:1px solid #2d2d2d; padding:8px 10px; display:grid; gap:7px; grid-template-columns:155px 62px minmax(0,1fr); align-items:start; word-wrap:break-word; }
+.server-logs-page .log-entry:last-child { border-bottom:none; }
+.server-logs-page .log-entry.llm-block { display:block; border:1px solid #3b3b3b; border-left:3px solid #bc9d5a; border-radius:6px; padding:0; margin:8px; background:#1f1f1f; overflow:hidden; transition:border-color .18s ease,box-shadow .18s ease; }
+.server-logs-page .log-entry.llm-block:hover { border-color:rgba(188,157,90,.55); box-shadow:0 10px 22px rgba(0,0,0,.2); }
+.server-logs-page .llm-summary { list-style:none; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:10px 12px; cursor:pointer; transition:background-color .18s ease,box-shadow .18s ease; }
+.server-logs-page .llm-summary::-webkit-details-marker { display:none; }
+.server-logs-page .llm-summary:hover { background:rgba(188,157,90,.08); box-shadow:inset 0 0 0 1px rgba(188,157,90,.14); }
+.server-logs-page .llm-summary:focus-visible { outline:2px solid rgba(188,157,90,.55); outline-offset:-2px; }
+.server-logs-page details[open] > .llm-summary { border-bottom:1px solid #2f2f2f; background:rgba(188,157,90,.06); }
+.server-logs-page .llm-summary-main { min-width:0; display:grid; gap:3px; flex:1 1 auto; }
+.server-logs-page .llm-summary-main-time-only { min-height:24px; align-items:center; }
+.server-logs-page .llm-summary-title { display:block; min-width:0; color:#f4f4f4; font-size:.92rem; font-weight:700; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.server-logs-page .llm-summary-title-time { display:flex; align-items:center; }
+.server-logs-page .llm-summary-title-time .time-value { color:#f4f4f4; font-size:.88rem; font-weight:700; }
+.server-logs-page .llm-summary-subtitle { display:flex; align-items:center; flex-wrap:wrap; gap:6px; min-width:0; color:#9ca3af; font-size:.75rem; line-height:1.28; }
+.server-logs-page .llm-summary-subtitle .time-value { color:#9ca3af; font-size:.75rem; }
+.server-logs-page .llm-summary-chevron { color:#9ca3af; line-height:1; flex:0 0 auto; align-self:center; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border:1px solid rgba(140,147,160,.42); border-radius:999px; background:rgba(255,255,255,.03); font-weight:700; }
+.server-logs-page .llm-summary-chevron::before { content:'>'; }
+.server-logs-page .log-entry.llm-block:hover .llm-summary-chevron,
+.server-logs-page details[open] > .llm-summary .llm-summary-chevron { color:#d9c18c; border-color:rgba(188,157,90,.55); background:rgba(188,157,90,.1); }
+.server-logs-page details[open] > .llm-summary .llm-summary-chevron::before { content:'v'; }
+.server-logs-page .llm-block-body { display:grid; gap:10px; padding:10px 12px 12px; }
+.server-logs-page .llm-block-tools { display:flex; justify-content:flex-end; }
+.server-logs-page .time-value { color:#d8dee7; font-size:.78rem; font-family:'Courier New',monospace; }
+.server-logs-page .time-separator { color:#95a0ad; margin:0 5px; }
+.server-logs-page .copy-llm-btn { width:24px; height:24px; border:1px solid #4e4e4e; border-radius:4px; background:rgba(0,0,0,.28); color:#d7d7d7; display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer; flex:0 0 auto; }
+.server-logs-page .copy-llm-btn svg { width:12px; height:12px; }
+.server-logs-page .copy-llm-btn:hover { color:#d9c18c; border-color:rgba(188,157,90,.7); }
+.server-logs-page .copy-llm-btn.copied { color:#9be3a8; border-color:rgba(108,204,124,.75); }
+.server-logs-page .copy-llm-btn.failed { color:#ffb7b7; border-color:rgba(218,93,93,.8); }
+.server-logs-page .llm-block .log-message { display:block; min-width:0; }
+.server-logs-page .llm-content { margin:0; padding:8px 10px; border:1px solid #343434; border-radius:6px; background:#161616; color:#d8d8d8; font-family:Consolas,'Courier New',monospace; font-size:.77rem; line-height:1.38; white-space:pre-wrap; word-break:break-word; overflow-x:auto; }
+.server-logs-page .llm-output-message { display:grid; gap:6px; }
+.server-logs-page .llm-output-line { border:1px solid #343434; border-radius:6px; background:#161616; color:#d8d8d8; font-family:Consolas,'Courier New',monospace; font-size:.77rem; line-height:1.35; white-space:pre-wrap; word-break:break-word; padding:7px 10px; }
+.server-logs-page .timestamp { color:#9ca3af; font-size:.76rem; font-family:'Courier New',monospace; }
+.server-logs-page .log-level { font-size:.72rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:#d0d0d0; }
+.server-logs-page .log-message { white-space:pre-wrap; word-break:break-word; line-height:1.32; font-size:.8rem; color:#d8d8d8; }
+.server-logs-page .log-entry.error-level { border-left:3px solid #c43a3a; }
+.server-logs-page .log-entry.warn-level { border-left:3px solid #b47c23; }
+.server-logs-page .log-entry.info-level { border-left:3px solid #2a7fc7; }
+.server-logs-page .log-entry.debug-level { border-left:3px solid #4eae5e; }
+.server-logs-page .log-entry.trace-level { border-left:3px solid #7a78dc; }
+.server-logs-page :is(.info-message,.error-message) { padding:14px; font-size:.82rem; line-height:1.4; }
+.server-logs-page .info-message { color:#b8c2d0; }
+.server-logs-page .error-message { color:#ff9e9e; }
+.server-logs-page .checked-paths { margin-top:8px; display:flex; flex-direction:column; gap:4px; }
+.server-logs-page .checked-paths span { font-size:.75rem; color:#9ca8b6; }
+.server-logs-page .checked-paths code { background:rgba(0,0,0,.28); padding:2px 6px; border-radius:4px; color:#cfd7e2; font-size:.74rem; }
+.server-logs-page .log-modal { display:none; position:fixed; inset:0; z-index:1000; background-color:rgba(0,0,0,.7); overflow-y:auto; padding:28px 12px; }
+.server-logs-page .log-modal.open { display:block; }
+.server-logs-page .log-modal-content { width:min(1600px,96vw); margin:0 auto; background:#252525; border:1px solid #444; border-radius:8px; padding:14px; color:#d4d4d4; }
+.server-logs-page .log-modal-header { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+.server-logs-page .log-modal-title { margin:0; color:#fff; font-size:1.15rem; }
+.server-logs-page .close-modal { border:1px solid #555; color:#ddd; border-radius:4px; width:34px; height:34px; line-height:1; cursor:pointer; }
+.server-logs-page .close-modal:hover { background:#3a3a3a!important; }
+.server-logs-page .modal-search-container { margin:0 0 10px; padding:10px; background-color:#1e1e1e; border-radius:4px; border:1px solid #555; }
+.server-logs-page .log-modal-body .log-container { height:72vh; max-height:72vh; }
+.server-logs-page :focus-visible { outline:2px solid #bc9d5a; outline-offset:2px; }
+
+/* Isolate the viewer controls from global configuration-form rules. */
+.server-logs-page .section-header { background:transparent!important; border:0!important; min-height:0!important; box-shadow:none!important; }
+.server-logs-page :is(.refresh-button,.expand-button,.filter-btn,.close-modal,.toolbar-menu-item,.copy-llm-btn) { font-family:Arial,sans-serif!important; font-weight:400!important; line-height:normal!important; min-height:0!important; min-width:0!important; margin:0!important; box-shadow:none!important; }
+.server-logs-page .refresh-button { font-size:.88rem!important; font-weight:500!important; padding:8px 14px!important; height:34px; background:linear-gradient(135deg,rgba(42,42,42,.96),rgba(34,34,34,.98))!important; }
+.server-logs-page .expand-button { padding:1px 6px!important; background:#2f2f2f!important; }
+.server-logs-page .filter-btn { font-size:.75rem!important; padding:4px 8px!important; background:#2a2a2a!important; border-radius:4px!important; }
+.server-logs-page .close-modal { font-size:22px!important; padding:1px 6px!important; background:#2f2f2f!important; }
+.server-logs-page :is(.search-input,.modal-search-input) { font-family:Arial,sans-serif!important; font-weight:400!important; line-height:normal!important; min-height:0!important; padding:8px 10px!important; background:#1a1a1a!important; }
+.server-logs-page .filter-checkbox { font-weight:400!important; }
+.server-logs-page .filter-checkbox input { width:13px!important; height:13px!important; min-width:0!important; min-height:0!important; margin:3px 5px 3px 4px!important; color-scheme:light; }
+
+@media (max-width:1250px) { .server-logs-page .file-log-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:900px) {
+    body.hub-page main.server-logs-page { padding:14px; }
+    .server-logs-page .log-section { height:auto; min-height:420px; }
+    .server-logs-page .file-log-grid,
+    .server-logs-page .log-entry { grid-template-columns:1fr; }
+    .server-logs-page .llm-summary { gap:10px; padding:10px; }
+    .server-logs-page .llm-summary-title { white-space:normal; }
+    .server-logs-page .llm-block-body { padding:10px; }
+    .server-logs-page .toolbar-actions,
+    .server-logs-page .toolbar-menu { width:100%; }
+    .server-logs-page .refresh-button { width:100%; justify-content:center; }
+    .server-logs-page .toolbar-menu-panel { left:0; right:0; min-width:0; }
+}
