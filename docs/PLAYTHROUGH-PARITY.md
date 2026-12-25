@@ -3,7 +3,7 @@
 Reference: `Dwemer-Dynamics/HerikaServer` unstable
 `2080260aa4fb51564029779b24be7bdcad59e0f7`, especially
 `lib/playthrough_policy.php`, `playthrough_switching.php`, and `playthrough_home.php`.
-Client reference: `Dwemer-Dynamics/CHIM` unstable
+Client reference: `Dwemer-Dynamics/CHIM-Legacy` unstable
 `f590794f4e69ecc7094d904114bb9a90f160652d`, `Plugin/PlaythroughSession.cpp`.
 These are behavioral references, not a database schema to copy into Lorkhan.
 
